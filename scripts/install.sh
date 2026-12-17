@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-sudo pacman -Syu --needed yay qt5-wayland qt6-wayland starship           \
+sudo pacman -Syu --needed yay qt5-wayland qt6-wayland starship fisher    \
   thunar thunar-volman thunar-archive-plugin thunar-media-tags-plugin    \
   file-roller 7zip syncthing gvfs tumbler ddcutil vk-hdr-layer-kwin6-git \
   gvfs-smb gvfs-dnssd gvfs-wsdd swayimg \
