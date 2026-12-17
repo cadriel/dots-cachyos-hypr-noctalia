@@ -64,7 +64,12 @@ animations → layout → misc → inputs → binds → rules → workspaces
 
 ## Theming
 
-Noctalia is the shell/bar (`~/.config/noctalia/config.toml`) and also ships a matching theme applied across
-other apps: `gtk-3.0/noctalia.css`, `gtk-4.0/noctalia.css`, `qt5ct/colors/noctalia.conf`,
-`qt6ct/colors/noctalia.conf`, `micro/colorschemes/noctalia.micro`, `ghostty/themes/noctalia`. When changing
-the color scheme, these are the files that need to stay in sync with each other.
+Noctalia is the shell/bar (`~/.config/noctalia/config.toml`) and also generates a matching theme for other
+apps from the current wallpaper (`[theme]` → `source = "wallpaper"`, `wallpaper_scheme = "m3-tonal-spot"`).
+It writes `gtk-3.0/noctalia.css`, `gtk-4.0/noctalia.css`, `qt5ct/colors/noctalia.conf`,
+`qt6ct/colors/noctalia.conf`, `micro/colorschemes/noctalia.micro` and `ghostty/themes/noctalia`, and
+rewrites them on every wallpaper change. These are generated output and are deliberately **not** tracked in
+the repo — don't edit them by hand or `dots add` them; change the `[theme]` section of `config.toml` instead.
+
+Noctalia's live settings in `~/.local/state/noctalia/settings.toml` override `config.toml`. Change settings
+at runtime with `noctalia msg config-set`, then copy the result into `config.toml` so the repo matches.
