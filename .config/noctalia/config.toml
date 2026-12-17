@@ -267,10 +267,11 @@ polkit_agent = true
 
 [theme]
 builtin = "Ayu"
-community_palette = "Everforest Material"
+community_palette = "Gruber Darker"
 mode = "dark"
-source = "community"
-wallpaper_scheme = "muted"
+source = "wallpaper"
+terminal_colors = "standard"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt" ]
