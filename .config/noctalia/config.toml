@@ -211,8 +211,19 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
         show_weather = true
 
 [notification]
-filter_order = []
+filter_order = [ "filter" ]
 history_retention_hours = 1
+
+    [notification.filter.filter]
+    allow_permanent = false
+    allowed_urgencies = [ "low", "normal", "critical" ]
+    bypass_dnd = false
+    enabled = true
+    match = "Proton Mail"
+    match_content = ""
+    play_sound = false
+    save_history = false
+    show_toast = false
 
 [osd]
 background_opacity = 0.9499999787658453
