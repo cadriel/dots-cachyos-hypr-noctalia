@@ -27,8 +27,7 @@
 "Mod+Shift+Alt+W"  = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
 "Mod+V"            = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+A"            = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
-"Mod+K"            = { action = "spawn noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet", repeat = false }
-"Mod+Shift+K"      = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's own cheatsheet (reads this file)
+"Mod+K"            = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's built-in cheatsheet (Noctalia's keybind-cheatsheet plugin only reads Hyprland/Mango configs)
 
 # ---- 3. Monitor moves (single monitor today; Hypr MONITOR2/3 are empty) -----
 # "Mod+Shift+1"    = "window-move-to-output-left"
