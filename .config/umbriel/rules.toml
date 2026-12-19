@@ -21,13 +21,6 @@ modal = false
 capture_launches = false
 
 # ------------------------------------------------------------------------------
-# Workspaces (workspaces.lua). Dynamic workspaces on DP-2; "gaming" is created on use.
-[[workspace]]
-name = "gaming"
-home_output = "DP-2"
-persistent = false
-
-# ------------------------------------------------------------------------------
 # A lone tiled window drops its frame (≈ scrolling.fullscreen_on_one_column, visually)
 [[window_rule]]
 match.is_alone = true
