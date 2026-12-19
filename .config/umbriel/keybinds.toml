@@ -8,7 +8,7 @@
 # ---- 1. Applications --------------------------------------------------------
 "Mod+Return"       = { action = "spawn ghostty", repeat = false }
 "Ctrl+Alt+Escape"  = { action = "spawn ghostty -e btop", repeat = false }
-"Mod+E"            = { action = "spawn thunar", repeat = false }
+"Mod+E"            = { action = "spawn luciole", repeat = false }
 "Mod+T"            = { action = "spawn gnome-text-editor --new-window", repeat = false }
 "Mod+C"            = { action = "spawn gnome-calculator", repeat = false }
 "XF86Calculator"   = { action = "spawn gnome-calculator", repeat = false }

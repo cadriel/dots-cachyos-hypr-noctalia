@@ -1,6 +1,6 @@
 -- Hyprland default apps
 TERMINAL     = "ghostty"
-FILE_MANAGER = "thunar"
+FILE_MANAGER = "luciole"
 BROWSER      = "helium-browser"
 EDITOR       = "gnome-text-editor --new-window"
 CALCULATOR   = "gnome-calculator"

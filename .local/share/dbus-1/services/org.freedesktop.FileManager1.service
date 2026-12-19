@@ -1,0 +1,5 @@
+# User override: make Luciole the org.freedesktop.FileManager1 provider ("show in folder"),
+# instead of whichever of Dolphin/Thunar/Luciole dbus-broker picks from the system services.
+[D-BUS Service]
+Name=org.freedesktop.FileManager1
+Exec=/usr/bin/luciole --file-manager-service

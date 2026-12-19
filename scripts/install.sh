@@ -1,8 +1,7 @@
 #!/usr/bin/bash
 
-sudo pacman -Syu --needed yay qt5-wayland qt6-wayland fisher umbriel     \
-  thunar thunar-volman thunar-archive-plugin thunar-media-tags-plugin    \
-  file-roller 7zip syncthing gvfs tumbler ddcutil vk-hdr-layer-kwin6-git \
+sudo pacman -Syu --needed yay qt5-wayland qt6-wayland fisher umbriel luciole \
+  file-roller 7zip syncthing gvfs ddcutil vk-hdr-layer-kwin6-git         \
   gvfs-smb gvfs-dnssd gvfs-wsdd swayimg \
   ttf-jetbrains-mono-nerd inter-font tela-circle-icon-theme-standard
   

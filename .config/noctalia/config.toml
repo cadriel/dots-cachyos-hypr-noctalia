@@ -288,7 +288,7 @@ terminal_colors = "standard"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt", "umbriel", "luciole" ]
     community_ids = [ "micro" ]
 
 [wallpaper]

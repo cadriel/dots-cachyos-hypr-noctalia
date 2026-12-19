@@ -63,7 +63,6 @@ default_floating_size = { width = 0.60, height = 0.65 }
 
 [[window_rule]]
 match.title = [
-    "File Operation Progress", # Thunar
     ".*Welcome",
     ".*Shell conflicts.*",
     "^(Winetricks.*|Protontricks.*)$",
