@@ -13,7 +13,6 @@
 "Mod+C"            = { action = "spawn gnome-calculator", repeat = false }
 "XF86Calculator"   = { action = "spawn gnome-calculator", repeat = false }
 "Mod+B"            = { action = "spawn helium-browser", repeat = false }
-"Mod+Escape"       = { action = "window-kill", repeat = false }  # was `hyprctl kill` (click-to-kill); now kills the focused window
 "Mod+Q"            = { action = "window-close", repeat = false }
 
 # ---- 2. Shell (Noctalia) ----------------------------------------------------
@@ -29,19 +28,23 @@
 "Mod+A"            = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
 "Mod+K"            = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's built-in cheatsheet (Noctalia's keybind-cheatsheet plugin only reads Hyprland/Mango configs)
 
-# ---- 3. Monitor moves (single monitor today; Hypr MONITOR2/3 are empty) -----
-# "Mod+Shift+1"    = "window-move-to-output-left"
-# "Mod+Shift+2"    = "window-move-to-output-right"
+# ---- 3. Monitor moves (single monitor; Mod+Shift+N moves to workspaces here) --
+# "Mod+Ctrl+Shift+Left"  = "window-move-to-output-left"
+# "Mod+Ctrl+Shift+Right" = "window-move-to-output-right"
 
 # ---- 4. Workspace moves -----------------------------------------------------
 # Workspaces stack vertically, so only Up/Down switch them (Left/Right are column moves).
 "Mod+Ctrl+Shift+Up"    = "window-move-to-workspace-previous"
 "Mod+Ctrl+Shift+Down"  = "window-move-to-workspace-next"
-"Mod+Ctrl+Shift+1"     = "window-move-to-workspace --index 1"
-"Mod+Ctrl+Shift+2"     = "window-move-to-workspace --index 2"
-"Mod+Ctrl+Shift+3"     = "window-move-to-workspace --index 3"
-"Mod+Ctrl+Shift+4"     = "window-move-to-workspace --index 4"
-"Mod+Ctrl+Shift+5"     = "window-move-to-workspace --index 5"
+"Mod+Shift+1"          = "window-move-to-workspace --index 1"
+"Mod+Shift+2"          = "window-move-to-workspace --index 2"
+"Mod+Shift+3"          = "window-move-to-workspace --index 3"
+"Mod+Shift+4"          = "window-move-to-workspace --index 4"
+"Mod+Shift+5"          = "window-move-to-workspace --index 5"
+"Mod+Shift+6"          = "window-move-to-workspace --index 6"
+"Mod+Shift+7"          = "window-move-to-workspace --index 7"
+"Mod+Shift+8"          = "window-move-to-workspace --index 8"
+"Mod+Shift+9"          = "window-move-to-workspace --index 9"
 
 # ---- 5. Window focus --------------------------------------------------------
 # Left/Right move between columns; Up/Down move within a column (or between tabs).
@@ -49,20 +52,17 @@
 "Mod+Right"        = "window-focus-right"
 "Mod+Up"           = "window-focus-up"
 "Mod+Down"         = "window-focus-down"
-"Alt+Tab"          = "window-focus-next"
 "Mod+Tab"          = { action = "spawn noctalia msg window-switcher", repeat = false }
 
-# ---- 6. Monitor focus (single monitor) --------------------------------------
-# "Mod+1"          = "output-focus-left"
-# "Mod+2"          = "output-focus-right"
+# ---- 6. Monitor focus (single monitor; Mod+N switches workspaces here) ------
+# "Mod+Ctrl+Left"  = "output-focus-left"
+# "Mod+Ctrl+Right" = "output-focus-right"
 
 # ---- 7. Window layout -------------------------------------------------------
 "Mod+Shift+Left"   = "column-move-left"
 "Mod+Shift+Right"  = "column-move-right"
 "Mod+Shift+Up"     = "window-move-up"     # reorder in column / step out of a tab group
 "Mod+Shift+Down"   = "window-move-down"
-"Mod+Slash"        = { action = "layout-toggle-split", repeat = false }                         # dwindle only
-"Mod+Shift+Slash"  = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
 "Mod+D"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1)
 "Mod+F"            = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Alt+Space"    = { action = "window-toggle-floating", repeat = false }
@@ -96,11 +96,15 @@
 # ---- 8. Workspace focus -----------------------------------------------------
 "Mod+Ctrl+Up"      = "workspace-previous"
 "Mod+Ctrl+Down"    = "workspace-next"       # was "next empty"; the dynamic model keeps an empty one at the end
-"Mod+Ctrl+1"       = "workspace-switch --index 1"
-"Mod+Ctrl+2"       = "workspace-switch --index 2"
-"Mod+Ctrl+3"       = "workspace-switch --index 3"
-"Mod+Ctrl+4"       = "workspace-switch --index 4"
-"Mod+Ctrl+5"       = "workspace-switch --index 5"
+"Mod+1"            = "workspace-switch --index 1"
+"Mod+2"            = "workspace-switch --index 2"
+"Mod+3"            = "workspace-switch --index 3"
+"Mod+4"            = "workspace-switch --index 4"
+"Mod+5"            = "workspace-switch --index 5"
+"Mod+6"            = "workspace-switch --index 6"
+"Mod+7"            = "workspace-switch --index 7"
+"Mod+8"            = "workspace-switch --index 8"
+"Mod+9"            = "workspace-switch --index 9"
 
 # Mouse
 "Mod+WheelUp"        = "layout-scroll-left"

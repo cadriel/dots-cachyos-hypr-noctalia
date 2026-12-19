@@ -48,9 +48,6 @@ default_extent_fraction = 0.5
 center_focused = "on_overflow"   # centre only when focused + neighbour no longer fit
 center_on_overview_select = true
 
-[layout.dwindle]                 # for Mod+Shift+Slash (toggle scrolling ↔ dwindle)
-preserve_split = true
-
 # ------------------------------------------------------------------------------
 # Workspaces: Umbriel default model (dynamic, vertical axis, always one empty at the end)
 [workspaces]
