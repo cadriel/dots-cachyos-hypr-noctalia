@@ -47,11 +47,12 @@
 "Mod+Shift+9"          = "window-move-to-workspace --index 9"
 
 # ---- 5. Window focus --------------------------------------------------------
-# Left/Right move between columns; Up/Down move within a column (or between tabs).
+# Left/Right move between columns; Up/Down move within a column, then to the previous/next
+# workspace at the column's top/bottom edge.
 "Mod+Left"         = "window-focus-left"
 "Mod+Right"        = "window-focus-right"
-"Mod+Up"           = "window-focus-up"
-"Mod+Down"         = "window-focus-down"
+"Mod+Up"           = "window-focus-or-workspace-up"
+"Mod+Down"         = "window-focus-or-workspace-down"
 "Mod+Tab"          = { action = "spawn noctalia msg window-switcher", repeat = false }
 
 # ---- 6. Monitor focus (single monitor; Mod+N switches workspaces here) ------
@@ -61,8 +62,8 @@
 # ---- 7. Window layout -------------------------------------------------------
 "Mod+Shift+Left"   = "column-move-left"
 "Mod+Shift+Right"  = "column-move-right"
-"Mod+Shift+Up"     = "window-move-up"     # reorder in column / step out of a tab group
-"Mod+Shift+Down"   = "window-move-down"
+"Mod+Shift+Up"     = "window-move-or-workspace-up"     # reorder in column / step out of a tab group; previous workspace at the edge
+"Mod+Shift+Down"   = "window-move-or-workspace-down"   # next workspace at the edge
 "Mod+D"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1)
 "Mod+F"            = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Alt+Space"    = { action = "window-toggle-floating", repeat = false }

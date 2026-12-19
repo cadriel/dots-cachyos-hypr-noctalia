@@ -13,6 +13,7 @@ follows_mouse = "always"   # Hypr follow_mouse = 1
 [input.cursor]
 theme = "Bibata-Modern-Ice"
 hide_when_typing = true
+follows_focus = true      # warp to keyboard-focused window (Hypr default: no_warps = false)
 
 # hl.device({ name = "joytokey", repeat_rate = 0 }); JoyToKey's virtual keyboard (Star Citizen)
 [[input.device]]
