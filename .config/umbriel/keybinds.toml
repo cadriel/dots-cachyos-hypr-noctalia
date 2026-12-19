@@ -34,11 +34,9 @@
 # "Mod+Shift+2"    = "window-move-to-output-right"
 
 # ---- 4. Workspace moves -----------------------------------------------------
-# Workspaces stack vertically: Up/Down is the natural axis, Left/Right kept for muscle memory.
+# Workspaces stack vertically, so only Up/Down switch them (Left/Right are column moves).
 "Mod+Ctrl+Shift+Up"    = "window-move-to-workspace-previous"
 "Mod+Ctrl+Shift+Down"  = "window-move-to-workspace-next"
-"Mod+Ctrl+Shift+Left"  = "window-move-to-workspace-previous"
-"Mod+Ctrl+Shift+Right" = "window-move-to-workspace-next"
 "Mod+Ctrl+Shift+1"     = "window-move-to-workspace --index 1"
 "Mod+Ctrl+Shift+2"     = "window-move-to-workspace --index 2"
 "Mod+Ctrl+Shift+3"     = "window-move-to-workspace --index 3"
@@ -98,8 +96,6 @@
 # ---- 8. Workspace focus -----------------------------------------------------
 "Mod+Ctrl+Up"      = "workspace-previous"
 "Mod+Ctrl+Down"    = "workspace-next"       # was "next empty"; the dynamic model keeps an empty one at the end
-"Mod+Ctrl+Left"    = "workspace-previous"
-"Mod+Ctrl+Right"   = "workspace-next"
 "Mod+Ctrl+1"       = "workspace-switch --index 1"
 "Mod+Ctrl+2"       = "workspace-switch --index 2"
 "Mod+Ctrl+3"       = "workspace-switch --index 3"
