@@ -1,0 +1,205 @@
+# Window, layer, workspace and scratchpad rules (rules.lua + workspaces.lua)
+# Rules combine in order; later values override earlier ones.
+# Hypr `class` → match.app_id, `title` → match.title. Hypr's separate float/center/size
+# rules are merged into one table each. Floating sizes are fractions of the usable area.
+# Find app_ids (incl. X11/Wine windows) with `umbriel windows --json`.
+#
+# Not translatable: Hypr's no_blur rules (blur is opt-in here, so none is needed),
+# keep_aspect_ratio, min_size and idle_inhibit (Umbriel honours apps' own idle inhibitors
+# while they are visible).
+
+# ------------------------------------------------------------------------------
+# Scratchpads. Defining any removes the implicit "default" pad, so binds name "main".
+[[scratchpad]]
+name = "main"             # Mod+S / Mod+Shift+S (was special:special, gaps_out 30)
+layout.struts = { left = 30, right = 30, top = 30, bottom = 30 }
+
+[[scratchpad]]
+name = "hidden"           # parking spot for windows that should never be seen
+hide_when_empty = true
+modal = false
+capture_launches = false
+
+# ------------------------------------------------------------------------------
+# Workspaces (workspaces.lua). Dynamic workspaces on DP-2; "gaming" is created on use.
+[[workspace]]
+name = "gaming"
+home_output = "DP-2"
+persistent = false
+
+# ------------------------------------------------------------------------------
+# A lone tiled window drops its frame (≈ scrolling.fullscreen_on_one_column, visually)
+[[window_rule]]
+match.is_alone = true
+match.layout = "scrolling"
+border_width = 0
+
+# ------------------------------------------------------------------------------
+# Floating dialogs and tools
+[[window_rule]]
+match.is_dialog = true
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.title = [
+    "^(Open File)(.*)$",
+    "^(Select a File)(.*)$",
+    "^(Open Folder)(.*)$",
+    "^(Save As)(.*)$",
+    "^(Library)(.*)$",
+    "^(File Upload)(.*)$",
+    "^(.*)(wants to save)$",
+    "^(.*)(wants to open)$",
+]
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.title = "^(Choose wallpaper)(.*)$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size = { width = 0.60, height = 0.65 }
+
+[[window_rule]]
+match.title = [
+    "File Operation Progress", # Thunar
+    ".*Welcome",
+    ".*Shell conflicts.*",
+    "^(Winetricks.*|Protontricks.*)$",
+    "Shelly",
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = [
+    "^(blueberry\\.py)$",
+    "^(guifetch)$",            # FlafyDev/guifetch
+    ".*plasmawindowed.*",
+    "kcm_.*",
+    ".*bluedevilwizard",
+    "^(tobii-manager)$",       # Faithful Tobii
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = [
+    "^(pavucontrol)$",
+    "^(org\\.pulseaudio\\.pavucontrol)$",
+    "^(nm-connection-editor)$",
+]
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size = { width = 0.45, height = 0.45 }
+
+[[window_rule]]
+match.app_id = "^(Zotero)$"
+default_floating = true
+default_floating_size = { width = 0.45, height = 0.45 }
+
+[[window_rule]]
+match.app_id = "org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde"
+default_floating = true
+default_floating_size = { width = 0.60, height = 0.65 }
+
+# RSI Launcher (Star Citizen, Wine/Electron): frameless window that draws its own square frame,
+# so drop border/rounding/shadow to avoid clipped corners and a doubled outline.
+[[window_rule]]
+match.app_id = "^(rsi launcher\\.exe)$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+default_position = { x = 0, y = 0, anchor = "center" }
+border_width = 0
+corner_radius = 0
+shadow = false
+title_bar = "off"
+
+# Satty (min_size isn't supported; open at ~35%)
+[[window_rule]]
+match.app_id = "^(.*swash)$"
+match.title = "^(Satty)$"
+default_floating = true
+default_floating_size = { width = 0.35, height = 0.35 }
+
+# ------------------------------------------------------------------------------
+# Noctalia + Umbriel's own windows
+[[window_rule]]
+match.app_id = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$"
+default_floating = true
+default_floating_size = { width = 0.70, height = 0.70 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# ------------------------------------------------------------------------------
+# Gaming
+[[window_rule]]
+match.app_id = "^(steam)$"
+match.title = "^(Friends List)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(steam)$"
+match.title = "^(Launching\\.{3})$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# Games: no rules needed. Fullscreen games get VRR from the output (vrr = "fullscreen"),
+# request tearing themselves when their vsync is off, and set fullscreen themselves.
+
+# ------------------------------------------------------------------------------
+# kde-material-you-colors spawns a window when changing dark/light theme: park it out of sight.
+[[window_rule]]
+match.app_id = "^(plasma-changeicons)$"
+default_scratchpad = "hidden"
+default_focused = false
+
+# Dolphin copy dialog
+[[window_rule]]
+match.title = "^(Copying — Dolphin)$"
+default_floating = true
+default_position = { x = 40, y = 80, anchor = "top_left" }
+
+# Force tiling
+[[window_rule]]
+match.app_id = "^dev\\.warp\\.Warp$"
+default_floating = false
+
+# Picture-in-Picture: pinned bottom-right, doesn't steal focus
+[[window_rule]]
+match.title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$"
+default_floating = true
+default_pinned = true
+default_maximize = false
+default_floating_size = { width = 0.25, height = 0.25 }
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_focused = false
+focus_on_activate = false
+
+# Screen-sharing indicator: pinned, bottom centre
+[[window_rule]]
+match.title = ".*is sharing (a window|your screen).*"
+default_floating = true
+default_pinned = true
+default_position = { x = 0, y = 12, anchor = "bottom" }
+
+# ------------------------------------------------------------------------------
+# Layer rules (only Noctalia's carried over; the ags/walker/anyrun/wlogout rules were dead).
+# Layer animations are disabled globally in animation.toml (≈ no_anim).
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-.*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+# Overlays sit above windows, so blur live content rather than the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd|window-switcher)$"
+blur_optimized = false

@@ -1,0 +1,20 @@
+# Input (inputs.lua). Only values that differ from Umbriel's defaults.
+# Keyboard layout comes from the system keymap (localectl: us).
+
+[input]
+middle_click_paste = false
+
+[input.mouse]
+accel_profile = "flat"
+
+[input.focus]
+follows_mouse = "always"   # Hypr follow_mouse = 1
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+hide_when_typing = true
+
+# hl.device({ name = "joytokey", repeat_rate = 0 }); JoyToKey's virtual keyboard (Star Citizen)
+[[input.device]]
+name = "joytokey"
+repeat_rate = 0

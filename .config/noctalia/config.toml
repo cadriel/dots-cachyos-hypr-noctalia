@@ -250,6 +250,9 @@ corner_radius_scale = 2.0
 font_family = "Inter"
 launch_apps_as_systemd_services = true
 polkit_agent = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
     [shell.greeter_sync]
     auto_sync = false
@@ -285,7 +288,7 @@ terminal_colors = "standard"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt", "umbriel" ]
     community_ids = [ "micro" ]
 
 [wallpaper]

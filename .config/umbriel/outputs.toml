@@ -1,0 +1,23 @@
+# Outputs (monitors.lua + misc.vrr / render.*)
+# Inspect live state with `umbriel outputs`, `umbriel color`, `umbriel tearing`.
+
+[output.DP-2]
+mode = "3840x2160@240"
+position = [0, 0]
+scale = 1.5
+bit_depth = 10
+focus_at_startup = true
+
+# VRR while a fullscreen window is on screen (games, video).
+vrr = "fullscreen"
+
+# "auto" advertises HDR to clients (so Proton/Wine-Wayland games offer it) and switches
+# the panel only when fullscreen content supplies HDR metadata.
+hdr = "auto"
+
+# Allow tearing. Games request it themselves (tearing-control) when their vsync is off.
+tearing = true
+
+# Default (true). Hyprland needed this off for an NVIDIA blackout bug (hyprwm/Hyprland#14843);
+# if a native-Wayland Wine game blacks out when the cursor hides, set it back to false.
+# direct_scanout = false

@@ -1,0 +1,135 @@
+# Keybinds (binds.lua + variables.lua)
+# Defining [keybinds] REPLACES Umbriel's built-in set, so everything wanted is listed here.
+# Apps are inlined from variables.lua. There is no `uwsm app --` prefix: Umbriel already runs
+# spawns in systemd scopes. Mod = Super (Alt when running nested).
+# Actions: https://docs.noctalia.dev/umbriel/actions/
+
+[keybinds]
+# ---- 1. Applications --------------------------------------------------------
+"Mod+Return"       = { action = "spawn ghostty", repeat = false }
+"Ctrl+Alt+Escape"  = { action = "spawn ghostty -e btop", repeat = false }
+"Mod+E"            = { action = "spawn thunar", repeat = false }
+"Mod+T"            = { action = "spawn gnome-text-editor --new-window", repeat = false }
+"Mod+C"            = { action = "spawn gnome-calculator", repeat = false }
+"XF86Calculator"   = { action = "spawn gnome-calculator", repeat = false }
+"Mod+B"            = { action = "spawn helium-browser", repeat = false }
+"Mod+Escape"       = { action = "window-kill", repeat = false }  # was `hyprctl kill` (click-to-kill); now kills the focused window
+"Mod+Q"            = { action = "window-close", repeat = false }
+
+# ---- 2. Shell (Noctalia) ----------------------------------------------------
+"Mod+Z"            = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+X"            = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Space"        = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Period"       = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Mod+L"            = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Alt+C"        = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+W"      = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+Alt+W"  = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
+"Mod+V"            = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+A"            = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+K"            = { action = "spawn noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet", repeat = false }
+"Mod+Shift+K"      = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's own cheatsheet (reads this file)
+
+# ---- 3. Monitor moves (single monitor today; Hypr MONITOR2/3 are empty) -----
+# "Mod+Shift+1"    = "window-move-to-output-left"
+# "Mod+Shift+2"    = "window-move-to-output-right"
+
+# ---- 4. Workspace moves -----------------------------------------------------
+# Workspaces stack vertically: Up/Down is the natural axis, Left/Right kept for muscle memory.
+"Mod+Ctrl+Shift+Up"    = "window-move-to-workspace-previous"
+"Mod+Ctrl+Shift+Down"  = "window-move-to-workspace-next"
+"Mod+Ctrl+Shift+Left"  = "window-move-to-workspace-previous"
+"Mod+Ctrl+Shift+Right" = "window-move-to-workspace-next"
+"Mod+Ctrl+Shift+1"     = "window-move-to-workspace --index 1"
+"Mod+Ctrl+Shift+2"     = "window-move-to-workspace --index 2"
+"Mod+Ctrl+Shift+3"     = "window-move-to-workspace --index 3"
+"Mod+Ctrl+Shift+4"     = "window-move-to-workspace --index 4"
+"Mod+Ctrl+Shift+5"     = "window-move-to-workspace --index 5"
+
+# ---- 5. Window focus --------------------------------------------------------
+# Left/Right move between columns; Up/Down move within a column (or between tabs).
+"Mod+Left"         = "window-focus-left"
+"Mod+Right"        = "window-focus-right"
+"Mod+Up"           = "window-focus-up"
+"Mod+Down"         = "window-focus-down"
+"Alt+Tab"          = "window-focus-next"
+"Mod+Tab"          = { action = "spawn noctalia msg window-switcher", repeat = false }
+
+# ---- 6. Monitor focus (single monitor) --------------------------------------
+# "Mod+1"          = "output-focus-left"
+# "Mod+2"          = "output-focus-right"
+
+# ---- 7. Window layout -------------------------------------------------------
+"Mod+Shift+Left"   = "column-move-left"
+"Mod+Shift+Right"  = "column-move-right"
+"Mod+Shift+Up"     = "window-move-up"     # reorder in column / step out of a tab group
+"Mod+Shift+Down"   = "window-move-down"
+"Mod+Slash"        = { action = "layout-toggle-split", repeat = false }                         # dwindle only
+"Mod+Shift+Slash"  = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+"Mod+D"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1)
+"Mod+F"            = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+Space"    = { action = "window-toggle-floating", repeat = false }
+"Mod+Minus"        = "window-modify-primary-extent -0.05"                                       # narrower column
+"Mod+Equal"        = "window-modify-primary-extent +0.05"                                       # wider column
+"Mod+Ctrl+Minus"   = "window-modify-secondary-extent -0.05"                                     # shorter row in column
+"Mod+Ctrl+Equal"   = "window-modify-secondary-extent +0.05"
+
+# ---- 7b. Scrolling-layout extras (Umbriel-specific) --------------------------
+"Mod+R"            = "window-cycle-primary-extent"          # cycle width presets (⅓ ½ ⅔ full)
+"Mod+Shift+R"      = "window-cycle-primary-extent-back"
+"Mod+W"            = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Left"     = "column-focus-tab-previous"
+"Mod+Alt+Right"    = "column-focus-tab-next"
+"Mod+BracketLeft"  = "window-consume-or-expel-left"         # stack into / pop out of the left column
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Shift+C"      = { action = "column-center", repeat = false }
+"Mod+Home"         = "column-focus-first"
+"Mod+End"          = "column-focus-last"
+"Mod+Shift+Home"   = "column-move-to-first"
+"Mod+Shift+End"    = "column-move-to-last"
+"Mod+O"            = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O"      = { action = "overview-toggle spread", repeat = false }
+"Mod+Ctrl+Space"   = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Scratchpad (replaces the commented-out Hyprland special workspace)
+"Mod+S"            = "scratchpad-toggle main"
+"Mod+Shift+S"      = { action = "window-toggle-scratchpad main", repeat = false }
+
+# ---- 8. Workspace focus -----------------------------------------------------
+"Mod+Ctrl+Up"      = "workspace-previous"
+"Mod+Ctrl+Down"    = "workspace-next"       # was "next empty"; the dynamic model keeps an empty one at the end
+"Mod+Ctrl+Left"    = "workspace-previous"
+"Mod+Ctrl+Right"   = "workspace-next"
+"Mod+Ctrl+1"       = "workspace-switch --index 1"
+"Mod+Ctrl+2"       = "workspace-switch --index 2"
+"Mod+Ctrl+3"       = "workspace-switch --index 3"
+"Mod+Ctrl+4"       = "workspace-switch --index 4"
+"Mod+Ctrl+5"       = "workspace-switch --index 5"
+
+# Mouse
+"Mod+WheelUp"        = "layout-scroll-left"
+"Mod+WheelDown"      = "layout-scroll-right"
+"Mod+Ctrl+WheelUp"   = "workspace-previous"
+"Mod+Ctrl+WheelDown" = "workspace-next"
+"Mod+MouseMiddle"    = "layout-scroll-drag"
+# Mod+MouseLeft drag / Mod+MouseRight resize are built in.
+
+# ---- Hardware controls ------------------------------------------------------
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"      = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause"        = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ---- 9. Screen capture ------------------------------------------------------
+"Mod+P"            = { action = "spawn hyprpicker -a -n", repeat = false }
+"Print"            = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Print"        = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Shift+P"      = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Alt+P"        = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }

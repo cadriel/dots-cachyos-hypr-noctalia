@@ -1,0 +1,29 @@
+# Environment. Subset of ~/.config/uwsm/env that still does something under Umbriel
+# (Umbriel does not read the uwsm file). Umbriel-owned names (XDG_CURRENT_DESKTOP,
+# XDG_SESSION_TYPE, WAYLAND_DISPLAY, DISPLAY, ...) are reserved. Changes need a restart.
+#
+# Deliberately left out: TERM (terminals set their own), SDL_VIDEODRIVER (breaks SDL2 games
+# without Wayland support), GDK_BACKEND (GTK already prefers Wayland), and no-ops/outdated
+# vars: OZONE_PLATFORM, MOZ_ENABLE_WAYLAND, QT_AUTO_SCREEN_SCALE_FACTOR, QT_SCALE_FACTOR,
+# GDK_SCALE, CLUTTER_BACKEND, __GL_GSYNC_ALLOWED, GBM_BACKEND, __GLX_VENDOR_LIBRARY_NAME.
+
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "wayland"
+
+# Qt
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+
+# Apps
+BROWSER = "helium-browser"
+
+# Cursor (for clients; the compositor cursor is set in input.toml)
+XCURSOR_THEME = "Bibata-Modern-Ice"
+XCURSOR_SIZE = "24"
+
+# NVIDIA VA-API (libva-nvidia-driver)
+LIBVA_DRIVER_NAME = "nvidia"
+
+# CachyOS game-performance: keep the performance profile, skip its blanket idle/sleep inhibit
+GAME_PERFORMANCE_SCREENSAVER_ON = "1"

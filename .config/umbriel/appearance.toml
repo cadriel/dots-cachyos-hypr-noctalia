@@ -1,0 +1,21 @@
+# Appearance (decorations.lua). Only values that differ from Umbriel's defaults.
+# Border / tab-bar / overview colours come from noctalia.toml (Noctalia's wallpaper theme).
+
+[appearance]
+corner_radius = 18
+
+[appearance.shadow]   # Umbriel only shadows overlapping floating windows
+softness = 16
+offset_x = 0
+offset_y = 0
+
+# Blur is opt-in per window/layer rule (see rules.toml); this only tunes the effect.
+[appearance.blur]
+radius = 3
+
+[appearance.tab_bar]  # tabbed columns (Mod+W)
+hide_when_single = true
+corner_radius = 8
+
+[colors]
+shadow = "#00000099"
