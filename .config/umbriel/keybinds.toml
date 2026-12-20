@@ -74,6 +74,10 @@
 # ---- 7b. Scrolling-layout extras (Umbriel-specific) --------------------------
 "Mod+R"            = "window-cycle-primary-extent"          # cycle width presets (⅓ ½ ⅔ full)
 "Mod+Shift+R"      = "window-cycle-primary-extent-back"
+"Mod+Ctrl+1"       = "window-set-primary-extent 0.333"      # set width directly: ⅓
+"Mod+Ctrl+2"       = "window-set-primary-extent 0.5"        # ½
+"Mod+Ctrl+3"       = "window-set-primary-extent 0.667"      # ⅔
+"Mod+Ctrl+4"       = "window-set-primary-extent 1.0"        # full
 "Mod+W"            = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Left"     = "column-focus-tab-previous"
 "Mod+Alt+Right"    = "column-focus-tab-next"
