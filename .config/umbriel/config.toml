@@ -52,3 +52,12 @@ center_on_overview_select = true
 # Workspaces: Umbriel default model (dynamic, vertical axis, always one empty at the end)
 [workspaces]
 back_and_forth = true
+
+# ------------------------------------------------------------------------------
+# Overview: blurred desktop behind see-through workspaces, no shortcut hints
+[overview]
+workspace_wallpaper = false
+shortcuts = false
+
+[colors.overview]
+workspace_background = "#00000000"   # overrides noctalia.toml's opaque colour

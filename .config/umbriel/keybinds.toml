@@ -64,13 +64,12 @@
 "Mod+Shift+Right"  = "column-move-right"
 "Mod+Shift+Up"     = "window-move-or-workspace-up"     # reorder in column / step out of a tab group; previous workspace at the edge
 "Mod+Shift+Down"   = "window-move-or-workspace-down"   # next workspace at the edge
-"Mod+D"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1)
-"Mod+F"            = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1); no fullscreen bind, games set it themselves
 "Mod+Alt+Space"    = { action = "window-toggle-floating", repeat = false }
-"Mod+Minus"        = "window-modify-primary-extent -0.05"                                       # narrower column
-"Mod+Equal"        = "window-modify-primary-extent +0.05"                                       # wider column
-"Mod+Ctrl+Minus"   = "window-modify-secondary-extent -0.05"                                     # shorter row in column
-"Mod+Ctrl+Equal"   = "window-modify-secondary-extent +0.05"
+"Mod+Minus"        = "window-modify-primary-extent -0.02"                                       # narrower column
+"Mod+Equal"        = "window-modify-primary-extent +0.02"                                       # wider column
+"Mod+Ctrl+Minus"   = "window-modify-secondary-extent -0.02"                                     # shorter row in column
+"Mod+Ctrl+Equal"   = "window-modify-secondary-extent +0.02"
 
 # ---- 7b. Scrolling-layout extras (Umbriel-specific) --------------------------
 "Mod+R"            = "window-cycle-primary-extent"          # cycle width presets (⅓ ½ ⅔ full)

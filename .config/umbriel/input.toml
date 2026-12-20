@@ -9,6 +9,7 @@ accel_profile = "flat"
 
 [input.focus]
 follows_mouse = "always"   # Hypr follow_mouse = 1
+follows_mouse_max_scroll = 0.0   # hover only focuses fully visible windows; never scrolls to a column peeking in at the edge
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"

@@ -4,9 +4,14 @@
 # rules are merged into one table each. Floating sizes are fractions of the usable area.
 # Find app_ids (incl. X11/Wine windows) with `umbriel windows --json`.
 #
-# Not translatable: Hypr's no_blur rules (blur is opt-in here, so none is needed),
-# keep_aspect_ratio, min_size and idle_inhibit (Umbriel honours apps' own idle inhibitors
-# while they are visible).
+# Not translatable: keep_aspect_ratio, min_size and idle_inhibit (Umbriel honours apps'
+# own idle inhibitors while they are visible).
+
+# ------------------------------------------------------------------------------
+# Blur every window (Umbriel's default; unlike Hypr's blanket no_blur). Only shows where a
+# window is translucent. First, so later rules can turn it off with blur = false.
+[[window_rule]]
+blur = true
 
 # ------------------------------------------------------------------------------
 # Scratchpads. Defining any removes the implicit "default" pad, so binds name "main".
@@ -182,9 +187,16 @@ default_floating = true
 default_pinned = true
 default_position = { x = 0, y = 12, anchor = "bottom" }
 
+# Chromium/Helium's own desktop notification popups: pinned bottom-right, never take focus
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_pinned = true
+default_focused = false
+
 # ------------------------------------------------------------------------------
 # Layer rules (only Noctalia's carried over; the ags/walker/anyrun/wlogout rules were dead).
-# Layer animations are disabled globally in animation.toml (≈ no_anim).
+# Animations are Umbriel's defaults (Hypr's layer no_anim isn't carried over).
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-.*)$"
 blur = true
