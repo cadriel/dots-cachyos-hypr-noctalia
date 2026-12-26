@@ -137,6 +137,14 @@ default_floating_size_px = { width = 940, height = 640 }
 
 # ------------------------------------------------------------------------------
 # Gaming
+# Steam's dialogs (game properties, settings, …) are plain XWayland toplevels with no parent,
+# so is_dialog misses them: float every Steam window except the main client and Big Picture.
+[[window_rule]]
+match.app_id = "^(steam)$"
+match.title = "^(?!Steam$|Steam Big Picture Mode$).*"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
 [[window_rule]]
 match.app_id = "^(steam)$"
 match.title = "^(Friends List)$"
@@ -187,7 +195,9 @@ default_floating = true
 default_pinned = true
 default_position = { x = 0, y = 12, anchor = "bottom" }
 
-# Chromium/Helium's own desktop notification popups: pinned bottom-right, never take focus
+# Steam's notification toasts: pinned bottom-right, never take focus.
+# They get cut off at the bottom as they grow, because Umbriel ignores Steam's move requests
+# (noctalia-dev/umbriel#1293). Waiting on the fix in PR #1294 rather than working around it.
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }

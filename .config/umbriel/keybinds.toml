@@ -64,7 +64,8 @@
 "Mod+Shift+Right"  = "column-move-right"
 "Mod+Shift+Up"     = "window-move-or-workspace-up"     # reorder in column / step out of a tab group; previous workspace at the edge
 "Mod+Shift+Down"   = "window-move-or-workspace-down"   # next workspace at the edge
-"Mod+F"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1); no fullscreen bind, games set it themselves
+"Mod+F"            = { action = "window-toggle-maximize", repeat = false }                      # "fill" (fullscreen mode 1)
+"Mod+Shift+F"      = { action = "window-toggle-fullscreen", repeat = false }                    # real fullscreen
 "Mod+Alt+Space"    = { action = "window-toggle-floating", repeat = false }
 "Mod+Minus"        = "window-modify-primary-extent -0.02"                                       # narrower column
 "Mod+Equal"        = "window-modify-primary-extent +0.02"                                       # wider column
