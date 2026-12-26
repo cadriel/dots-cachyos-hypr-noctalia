@@ -1,0 +1,11 @@
+id           = "craig/resuspend"
+name         = "Re-suspend"
+version      = "1.0.0"
+plugin_api   = 48
+author       = "craig"
+icon         = "moon"
+description  = "Suspends again if the machine wakes and nobody unlocks it. Workaround for noctalia-dev/noctalia#5959."
+
+[[service]]
+id    = "resuspend"
+entry = "service.luau"

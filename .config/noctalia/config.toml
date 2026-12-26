@@ -8,30 +8,31 @@ order = [ "default" ]
     background_opacity = 0.69999998435378075
     capsule = true
     capsule_foreground = "on_surface_variant"
-    capsule_radius = 14
+    capsule_radius = 6
     capsule_thickness = 0.69999998807907104
     center = [ "workspaces" ]
     color = "primary"
     concave_edge_corners = true
     contact_shadow = true
-    end = [ "tray", "bar_2", "group:g2", "clock", "group:g3", "session" ]
+    end = [ "tray", "pill", "group:g4", "group:g2", "clock", "group:g3", "session" ]
     font_family = "Inter"
     font_weight = 400
     margin_edge = 0
     margin_ends = 0
     padding = 16
     radius = 0
-    radius_bottom_left = 0
-    radius_bottom_right = 0
+    radius_bottom_left = 20
+    radius_bottom_right = 20
     radius_top_right = 0
     start = [ "launcher", "group:g1", "media", "audio_visualizer" ]
     thickness = 38
-    widget_spacing = 10
+    widget_spacing = 8
 
         [[bar.default.capsule_group]]
         accordion = false
         accordion_direction = "end"
         border = ""
+        border_width = 1.0
         enabled = true
         fill = "surface_container"
         foreground = "on_surface_variant"
@@ -43,6 +44,7 @@ order = [ "default" ]
         [[bar.default.capsule_group]]
         accordion = false
         accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "surface_container"
         foreground = "on_surface_variant"
@@ -50,11 +52,11 @@ order = [ "default" ]
         members = [ "weather", "volume", "brightness", "power_profile", "network" ]
         opacity = 1.0
         padding = 6.0
-        radius = 14.0
 
         [[bar.default.capsule_group]]
         accordion = false
         accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "surface_container"
         foreground = "on_surface_variant"
@@ -62,7 +64,19 @@ order = [ "default" ]
         members = [ "notifications", "caffeine" ]
         opacity = 1.0
         padding = 6.0
-        radius = 14.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        foreground = "on_surface_variant"
+        id = "g4"
+        members = [ "bar_3", "bar", "bar_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 6.0
 
 [brightness]
 enable_ddcutil = true
@@ -76,13 +90,13 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
 
     [idle.behavior.lock]
     action = "lock"
-    enabled = false
-    timeout = 600.0
+    enabled = true
+    timeout = 900.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
     enabled = true
-    timeout = 900.0
+    timeout = 1800.0
 
     [idle.behavior.screen-off]
     action = "screen_off"
@@ -152,6 +166,8 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -179,6 +195,8 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@DP-2" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -241,8 +259,18 @@ download_dir = "/home/craig/Pictures/Wallpapers"
 notify_events = false
 panel_placement = "floating"
 
+[plugin_settings."soul/umbriel-keybinds"]
+scan_includes = true
+
 [plugins]
-enabled = [ "kenn/keybind-cheatsheet", "noctalia/wallhaven", "rylos/syncthing" ]
+enabled = [
+    "noctalia/wallhaven",
+    "rylos/syncthing",
+    "noctalia/umbriel-companion",
+    "soul/umbriel-keybinds",
+    "jrohland/claudecode",
+    "craig/resuspend"
+]
 
 [shell]
 clipboard_image_action_command = "swash --stdin --name \\\"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\\\""
@@ -316,8 +344,14 @@ mirrored = false
 reversed = true
 width = 128
 
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
 [widget.bar_2]
 type = "rylos/syncthing:bar"
+
+[widget.bar_3]
+type = "soul/umbriel-keybinds:bar"
 
 [widget.brightness]
 color = "on_surface_variant"
@@ -338,6 +372,9 @@ color = "on_surface_variant"
 
 [widget.notifications]
 color = "on_surface_variant"
+
+[widget.pill]
+type = "jrohland/claudecode:pill"
 
 [widget.session]
 color = "error"
